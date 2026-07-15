@@ -1,4 +1,13 @@
-const API_BASE = import.meta.env.VITE_API_URL || "/api/v1";
+function resolveApiBase() {
+  const raw = (import.meta.env.VITE_API_URL || "/api/v1").trim().replace(/\/+$/, "");
+  if (!raw) return "/api/v1";
+  if (raw.endsWith("/api/v1")) return raw;
+  // Allow setting only the host, e.g. https://xxx.onrender.com
+  if (/^https?:\/\//i.test(raw)) return `${raw}/api/v1`;
+  return raw;
+}
+
+const API_BASE = resolveApiBase();
 
 function getToken() {
   return localStorage.getItem("expense_token");
