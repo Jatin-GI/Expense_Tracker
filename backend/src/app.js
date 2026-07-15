@@ -35,6 +35,9 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
+// Preferred paths
 app.use("/api/v1", router);
+// Compatibility if frontend is missing /api/v1 (e.g. /auth/login)
+app.use("/", router);
 
 module.exports = app;
