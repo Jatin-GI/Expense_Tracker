@@ -1,5 +1,7 @@
 function resolveApiBase() {
-  const raw = (import.meta.env.VITE_API_URL || "/api/v1").trim().replace(/\/+$/, "");
+  const raw = (import.meta.env.VITE_API_URL || "/api/v1")
+    .trim()
+    .replace(/\/+$/, "");
   if (!raw) return "/api/v1";
   if (raw.endsWith("/api/v1")) return raw;
   // Allow setting only the host, e.g. https://xxx.onrender.com
@@ -15,7 +17,9 @@ function getToken() {
 
 function buildQuery(params = {}) {
   const filtered = Object.fromEntries(
-    Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== ""),
+    Object.entries(params).filter(
+      ([, v]) => v !== undefined && v !== null && v !== "",
+    ),
   );
   const query = new URLSearchParams(filtered).toString();
   return query ? `?${query}` : "";
@@ -40,21 +44,26 @@ async function request(endpoint, options = {}) {
 }
 
 export const authApi = {
-  signup: (body) => request("/auth/signup", { method: "POST", body: JSON.stringify(body) }),
-  login: (body) => request("/auth/login", { method: "POST", body: JSON.stringify(body) }),
+  signup: (body) =>
+    request("/auth/signup", { method: "POST", body: JSON.stringify(body) }),
+  login: (body) =>
+    request("/auth/login", { method: "POST", body: JSON.stringify(body) }),
   getMe: () => request("/auth/me"),
-  updateProfile: (body) => request("/auth/profile", { method: "PUT", body: JSON.stringify(body) }),
+  updateProfile: (body) =>
+    request("/auth/profile", { method: "PUT", body: JSON.stringify(body) }),
 };
 
 export const categoryApi = {
   getAll: () => request("/category/"),
-  create: (body) => request("/category/add", { method: "POST", body: JSON.stringify(body) }),
+  create: (body) =>
+    request("/category/add", { method: "POST", body: JSON.stringify(body) }),
   remove: (id) => request(`/category/delete/${id}`, { method: "DELETE" }),
 };
 
 export const transactionApi = {
   getAll: (params = {}) => request(`/transaction/get-all${buildQuery(params)}`),
-  create: (body) => request("/transaction/add", { method: "POST", body: JSON.stringify(body) }),
+  create: (body) =>
+    request("/transaction/add", { method: "POST", body: JSON.stringify(body) }),
   remove: (id) => request(`/transaction/delete/${id}`, { method: "DELETE" }),
   previewImport: (formData) => {
     const token = getToken();
@@ -69,16 +78,21 @@ export const transactionApi = {
     });
   },
   confirmImport: (body) =>
-    request("/transaction/import/confirm", { method: "POST", body: JSON.stringify(body) }),
+    request("/transaction/import/confirm", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
   getImportHistory: () => request("/transaction/import/history"),
 };
 
 export const budgetApi = {
   getAll: (params = {}) => request(`/budget/get-all${buildQuery(params)}`),
-  create: (body) => request("/budget/add", { method: "POST", body: JSON.stringify(body) }),
+  create: (body) =>
+    request("/budget/add", { method: "POST", body: JSON.stringify(body) }),
 };
 
 export const reportApi = {
-  getDashboard: (params = {}) => request(`/reports/dashboard${buildQuery(params)}`),
+  getDashboard: (params = {}) =>
+    request(`/reports/dashboard${buildQuery(params)}`),
   getReports: (params = {}) => request(`/reports${buildQuery(params)}`),
 };
